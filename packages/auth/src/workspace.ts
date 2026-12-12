@@ -36,6 +36,13 @@ export function primaryWorkspaceDomain(): string | undefined {
 	return allowList().domains[0];
 }
 
+const CONSUMER_GOOGLE_DOMAINS = new Set(["gmail.com", "googlemail.com"]);
+
+export function googleHostedDomain(): string | undefined {
+	const domain = primaryWorkspaceDomain();
+	return domain && !CONSUMER_GOOGLE_DOMAINS.has(domain) ? domain : undefined;
+}
+
 export function hasSignInAllowList(): boolean {
 	const { domains, addresses } = allowList();
 	return domains.length > 0 || addresses.length > 0;

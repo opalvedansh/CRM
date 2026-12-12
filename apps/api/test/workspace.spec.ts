@@ -1,9 +1,27 @@
 import { beforeEach, describe, expect, it } from "bun:test";
-import { isWorkspaceEmail } from "@crm/auth/workspace";
+import { googleHostedDomain, isWorkspaceEmail } from "@crm/auth/workspace";
 import { externalParticipants } from "../src/mailbox/participants";
 
 beforeEach(() => {
 	process.env.ALLOWED_SIGN_IN = "acme.com";
+});
+
+describe("googleHostedDomain", () => {
+	it("restricts Google sign-in to a Workspace domain", () => {
+		expect(googleHostedDomain()).toBe("acme.com");
+	});
+
+	it("never asks a personal Gmail account for a hosted domain", () => {
+		for (const source of ["gmail.com", "googlemail.com", "Gmail.com"]) {
+			process.env.ALLOWED_SIGN_IN = source;
+			expect(googleHostedDomain()).toBeUndefined();
+		}
+	});
+
+	it("has nothing to restrict when only addresses are allowed", () => {
+		process.env.ALLOWED_SIGN_IN = "you@gmail.com";
+		expect(googleHostedDomain()).toBeUndefined();
+	});
 });
 
 describe("isWorkspaceEmail", () => {
