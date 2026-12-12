@@ -50,7 +50,7 @@
 		"guarded-fetch>undici": "7.30.1"
 	},
 	"catalog": {
-		"vite-plus": "1.3.0"
+		"vite-plus": "1.5.1"
 	},
 	"workspaces": [
 		"apps/*",
